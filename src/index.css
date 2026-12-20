@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans transition-colors duration-500 antialiased selection:bg-primary-500/30 selection:text-primary-900 min-h-screen;
+    background-color: #f0f9ff;
+    background-image:
+      radial-gradient(at 10% 10%, rgba(14, 165, 233, 0.14) 0px, transparent 50%),
+      radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+      radial-gradient(at 80% 85%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+      radial-gradient(at 15% 85%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='160' height='80' viewBox='0 0 160 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 H38 L46 40 L52 24 L59 56 L66 16 L73 62 L79 40 L87 40 H160' fill='none' stroke='%230ea5e9' stroke-opacity='0.08' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='130' cy='20' r='2' fill='%2310b981' fill-opacity='0.12'/%3E%3Cpath d='M126 60 h8 M130 56 v8' stroke='%2310b981' stroke-opacity='0.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  body.dark {
+    @apply bg-slate-950 text-slate-100 selection:bg-primary-400/30 selection:text-primary-100;
+    background-color: #020617;
+    background-image:
+      radial-gradient(at 10% 10%, rgba(14, 165, 233, 0.16) 0px, transparent 50%),
+      radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+      radial-gradient(at 80% 85%, rgba(244, 63, 94, 0.10) 0px, transparent 50%),
+      radial-gradient(at 15% 85%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='160' height='80' viewBox='0 0 160 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 H38 L46 40 L52 24 L59 56 L66 16 L73 62 L79 40 L87 40 H160' fill='none' stroke='%2338bdf8' stroke-opacity='0.09' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='130' cy='20' r='2' fill='%2334d399' fill-opacity='0.12'/%3E%3Cpath d='M126 60 h8 M130 56 v8' stroke='%2334d399' stroke-opacity='0.12' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  /* Premium Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600 transition-colors;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-2xl shadow-slate-200/50;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-slate-700/50 shadow-2xl shadow-black/50;
+  }
+  
+  .btn-primary {
+    @apply relative px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white rounded-2xl font-semibold transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl hover:shadow-primary-500/30 active:scale-[0.98] overflow-hidden;
+  }
+  
+  .btn-primary::after {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-full bg-white/20 transform -skew-x-12 -translate-x-full transition-transform duration-500 pointer-events-none;
+  }
+  
+  .btn-primary:hover::after {
+    @apply translate-x-full;
+  }
+  
+  .card {
+    @apply p-8 rounded-[2rem] glass hover:shadow-primary-500/10 hover:border-primary-500/20 hover:-translate-y-2 transition-all duration-500;
+  }
+  
+  .input-field {
+    @apply w-full px-5 py-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 focus:border-primary-500 focus:bg-white dark:focus:bg-slate-900 outline-none transition-all duration-300 placeholder-slate-400;
+  }
+
+  /* Hide native browser password reveal icon so only our single custom eye button shows */
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
+}
+
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 via-primary-400 to-accent animate-gradient-x bg-[length:200%_auto];
+}
+
+.gradient-bg {
+  @apply bg-gradient-to-br from-primary-600 via-primary-500 to-accent;
+}
+
+/* Background gradient animation */
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 6s ease infinite;
+}
